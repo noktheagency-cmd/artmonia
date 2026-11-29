@@ -33,26 +33,22 @@ export default function HomeHero() {
   const copy = useSiteContentValue("home_page_copy", homePageCopy).hero;
 
   useEffect(() => {
-    let lastScrollY = Math.max(0, window.scrollY);
+    let scrollOpen = false;
     let frame = 0;
 
     function updateReveal() {
       frame = 0;
-      const scrollY = Math.max(0, window.scrollY);
-      const delta = scrollY - lastScrollY;
       const hero = heroRef.current;
       if (!hero) return;
 
-      // Ignore tiny touch/trackpad movements so the reveal does not flicker.
-      if (scrollY === 0) {
-        setCardsOpen(false);
-      } else if (Math.abs(delta) < 10) {
-        return;
-      } else {
-        const bounds = hero.getBoundingClientRect();
-        setCardsOpen(delta > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
+      // Separate opening/closing positions prevent touch momentum and small
+      // direction changes from reversing an unfinished transition.
+      const distance = Math.max(0, -hero.getBoundingClientRect().top);
+      const nextOpen = scrollOpen ? distance > 16 : distance >= 64;
+      if (nextOpen !== scrollOpen) {
+        scrollOpen = nextOpen;
+        setCardsOpen(nextOpen);
       }
-      lastScrollY = scrollY;
     }
 
     function handleScroll() {
@@ -60,8 +56,14 @@ export default function HomeHero() {
     }
 
     window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll);
+    window.addEventListener("pageshow", handleScroll);
+    // Synchronize restored scroll positions as well as fresh page loads.
+    updateReveal();
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("pageshow", handleScroll);
       window.cancelAnimationFrame(frame);
     };
   }, []);

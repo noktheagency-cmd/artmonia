@@ -185,7 +185,7 @@
   transform-origin: 50% 50%;
   transition:
     opacity 380ms ease,
-    transform 1000ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
   pointer-events: none;
   will-change: opacity, transform;
 }
@@ -237,7 +237,7 @@
   transform: translate3d(0, 0, 0);
   transition:
     border-radius 800ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 1000ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1),
     box-shadow 800ms ease;
   will-change: transform;
 }
@@ -474,7 +474,7 @@
 .cardsOpen .revealCta {
   opacity: 1;
   transform: translate(-50%, 0) scale(1);
-  transition-delay: 420ms;
+  transition-delay: 240ms;
   pointer-events: auto;
 }
 
