@@ -12,7 +12,7 @@ import { useSiteContentValue } from "@/components/SiteContentContext";
 import { getNewsImages, isNewsItem } from "@/lib/news";
 import { canOptimizeImage } from "@/lib/image-optimization";
 import { useResultAos } from "./useResultAos";
-import { useAutoSlider } from "./useAutoSlider";
+import { useContinuousSlider } from "./useContinuousSlider";
 import styles from "./HomeNewsSection.module.css";
 
 
@@ -46,7 +46,7 @@ export default function HomeNewsSection() {
   const loopItems = canRotate ? [...cycleItems, ...cycleItems] : cycleItems;
   const sectionRef = useResultAos<HTMLElement>(items.map((item) => item.id).join("|"));
 
-  const railRef = useAutoSlider<HTMLDivElement>(items.map((item) => item.id).join("|"));
+  const railRef = useContinuousSlider<HTMLDivElement>(items.map((item) => item.id).join("|"), canRotate);
 
   return (
     <section ref={sectionRef} className={`${styles.section} scroll-section`} id="academy" aria-labelledby="home-news-title">
@@ -63,6 +63,7 @@ export default function HomeNewsSection() {
           return (
             <Link
               data-slider-item
+              data-cycle-start={index === cycleItems.length ? true : undefined}
               className={styles.card}
               data-variant={(index % cycleItems.length) % 4}
               href={`/yenilikler/${encodeURIComponent(item.id)}`}

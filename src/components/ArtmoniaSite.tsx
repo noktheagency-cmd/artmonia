@@ -689,10 +689,46 @@ function AuditPrivacyFooter({ privacyPolicyPublished }: { privacyPolicyPublished
   useEffect(() => {
     const panel = footerCtaRef.current;
     if (!panel) return;
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 761px)").matches) return;
 
     let cancelled = false;
     let revertAnimation = () => {};
+    let contactScrollEnd: (() => number) | undefined;
+    let animationFailed = false;
+    let navigationFrame = 0;
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference) and (min-width: 761px)");
+
+    const scrollToContact = () => {
+      const contactPanel = document.getElementById("contact");
+      const track = panel.parentElement?.parentElement;
+      if (!contactPanel || !track) return;
+      const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
+      // The panel is transformed inside a sticky stage: its DOM position is not
+      // the scroll position at which the map has finished entering the screen.
+      const top = motion.matches && !animationFailed
+        ? contactScrollEnd?.() ?? track.getBoundingClientRect().top + window.scrollY + Math.round(window.innerHeight * 1.25)
+        : contactPanel.getBoundingClientRect().top + window.scrollY - headerBottom - 16;
+      window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    };
+    const scheduleContactScroll = () => {
+      cancelAnimationFrame(navigationFrame);
+      // Let the mobile drawer release its body scroll lock first.
+      navigationFrame = requestAnimationFrame(scrollToContact);
+    };
+    const onContactClick = (event: MouseEvent) => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname !== window.location.pathname || url.hash !== "#contact") return;
+      event.preventDefault();
+      if (window.location.hash !== "#contact") window.history.pushState(window.history.state, "", url.pathname + url.search + url.hash);
+      scheduleContactScroll();
+    };
+    const onHashChange = () => {
+      if (window.location.hash === "#contact") scheduleContactScroll();
+    };
+    document.addEventListener("click", onContactClick, true);
+    window.addEventListener("hashchange", onHashChange);
 
     void Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(([gsapModule, scrollTriggerModule]) => {
       if (cancelled) return;
@@ -733,25 +769,37 @@ function AuditPrivacyFooter({ privacyPolicyPublished }: { privacyPolicyPublished
               force3D: true,
               ease: "none",
             }, 0);
+
+          contactScrollEnd = () => timeline.scrollTrigger!.end;
         }, panel);
 
-        return () => context.revert();
+        return () => {
+          contactScrollEnd = undefined;
+          context.revert();
+        };
       });
 
       revertAnimation = () => media.revert();
+      onHashChange();
     }).catch(() => {
       // Keep the contact area in normal document flow if GSAP cannot initialize.
+      if (cancelled) return;
+      animationFailed = true;
+      onHashChange();
     });
 
     return () => {
       cancelled = true;
+      cancelAnimationFrame(navigationFrame);
+      document.removeEventListener("click", onContactClick, true);
+      window.removeEventListener("hashchange", onHashChange);
       revertAnimation();
     };
   }, []);
 
   return (
     <>
-    <section className="site-footer" id="contact">
+    <section className="site-footer">
       <div className="footer-scroll-track">
       <div className="footer-scroll-stage">
       <div ref={footerCtaRef} className="footer-top cinematic-footer-top">
@@ -783,7 +831,7 @@ function AuditPrivacyFooter({ privacyPolicyPublished }: { privacyPolicyPublished
           <span>{copy.longitude}</span>
         </div>
       </div>
-      <div className="footer-contact-layer">
+      <div className="footer-contact-layer" id="contact">
       <div className="footer-contact-map" data-scroll-order="1">
         <div className="footer-map-frame">
           <iframe
