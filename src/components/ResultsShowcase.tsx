@@ -11,7 +11,7 @@ import { successStories, type SuccessStoryEntry } from "@/data/collections";
 import { collectionsPageCopy } from "@/data/site-copy";
 import { youtubeId } from "@/lib/youtube";
 import { canOptimizeImage } from "@/lib/image-optimization";
-import { useAnimationVisibility } from "./useAnimationVisibility";
+import { useAutoSlider } from "./useAutoSlider";
 
 const coverSizes = "(max-width: 420px) 82vw, (max-width: 700px) 320px, (max-width: 1180px) 25vw, 265px";
 
@@ -19,7 +19,7 @@ export default function ResultsShowcase() {
   const dynamicStories = useSiteContentValue<SuccessStoryEntry[]>("success_stories", successStories);
   const copy = useSiteContentValue("collections_page_copy", collectionsPageCopy).results;
   const stories = Array.isArray(dynamicStories) ? dynamicStories : [];
-  const animationRef = useAnimationVisibility<HTMLDivElement>();
+  const animationRef = useAutoSlider<HTMLDivElement>(stories.map((item) => item.id).join("|"));
   const copies = stories.length > 1 ? [0, 1] : [0];
   const [active, setActive] = useState<string | null>(null);
 
@@ -35,7 +35,7 @@ export default function ResultsShowcase() {
         <div ref={animationRef} className={styles.storyGallery} role="region" tabIndex={0} aria-roledescription="carousel" aria-label="Uğur hekayələri videoları">
           <div className={styles.storyTrack} data-playing={active !== null} data-single={stories.length < 2} style={{ animationDuration: `${Math.max(30, stories.length * 10)}s` }}>
             {copies.map((instance) => (
-              <div className={styles.storyGroup} key={instance}>
+              <div className={styles.storyGroup} key={instance} aria-hidden={instance === 1 ? true : undefined}>
                 {stories.map((story, index) => {
                   const id = youtubeId(story.video);
                   const cover = story.poster?.trim() || (id ? `https://i.ytimg.com/vi/${id}/hqdefault.jpg` : "");
@@ -43,7 +43,7 @@ export default function ResultsShowcase() {
                   const coverAlt = story.alt || story.name;
                   const key = `${instance}-${story.id || index}`;
                   return (
-                    <article className={styles.videoCard} key={key}>
+                    <article data-slider-item className={styles.videoCard} key={key}>
                       <div className={styles.videoFrame} data-open={active === key}>
                         {id && active === key ? (
                           <iframe

@@ -5,16 +5,17 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef } from "react";
+import { useMemo } from "react";
 import { newsItems } from "@/data/site";
 import { homePageCopy } from "@/data/site-copy";
 import { useSiteContentValue } from "@/components/SiteContentContext";
 import { getNewsImages, isNewsItem } from "@/lib/news";
 import { canOptimizeImage } from "@/lib/image-optimization";
 import { useResultAos } from "./useResultAos";
+import { useAutoSlider } from "./useAutoSlider";
 import styles from "./HomeNewsSection.module.css";
 
-const NEWS_SCROLL_SPEED = 55; // Pixels per second.
+
 
 function Arrow() {
   return (
@@ -29,7 +30,6 @@ function Arrow() {
 }
 
 export default function HomeNewsSection() {
-  const railRef = useRef<HTMLDivElement | null>(null);
   const dynamicItems = useSiteContentValue("news_items", newsItems);
   const copy = useSiteContentValue("home_page_copy", homePageCopy).news;
   const items = useMemo(() => {
@@ -46,70 +46,7 @@ export default function HomeNewsSection() {
   const loopItems = canRotate ? [...cycleItems, ...cycleItems] : cycleItems;
   const sectionRef = useResultAos<HTMLElement>(items.map((item) => item.id).join("|"));
 
-  useEffect(() => {
-    const rail = railRef.current;
-    if (!rail || !canRotate) return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let touching = false;
-    let resumeAfter = 0;
-    let visible = !("IntersectionObserver" in window);
-    const touchStart = () => { touching = true; };
-    const touchEnd = () => {
-      touching = false;
-      resumeAfter = performance.now() + 1500;
-    };
-    const onScroll = () => {
-      if (touching || performance.now() < resumeAfter) resumeAfter = performance.now() + 1500;
-    };
-    rail.addEventListener("scroll", onScroll, { passive: true });
-    rail.addEventListener("touchstart", touchStart, { passive: true });
-    rail.addEventListener("touchend", touchEnd, { passive: true });
-    rail.addEventListener("touchcancel", touchEnd, { passive: true });
-
-    const first = rail.children[0];
-    const repeat = rail.children[cycleItems.length];
-    let cycle = 0;
-    const measureCycle = () => {
-      cycle = repeat.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    };
-    measureCycle();
-    const resizeObserver = new ResizeObserver(measureCycle);
-    resizeObserver.observe(rail);
-
-    let frame = 0;
-    let previousTime: number | undefined;
-    let position = rail.scrollLeft;
-    let lastScrollLeft = position;
-    const tick = (time: number) => {
-      if (cycle <= 0 || !visible || reduced.matches || document.hidden || touching || time < resumeAfter || rail.contains(document.activeElement)) {
-        previousTime = undefined;
-      } else {
-        const scrollLeft = rail.scrollLeft;
-        if (scrollLeft !== lastScrollLeft) position = scrollLeft;
-        const elapsed = Math.min(time - (previousTime ?? time), 50);
-        position = (position + NEWS_SCROLL_SPEED * elapsed / 1000) % cycle;
-        rail.scrollLeft = position;
-        lastScrollLeft = rail.scrollLeft;
-        previousTime = time;
-      }
-      frame = window.requestAnimationFrame(tick);
-    };
-    frame = window.requestAnimationFrame(tick);
-
-    const visibilityObserver = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-    }) : null;
-    visibilityObserver?.observe(rail);
-    return () => {
-      window.cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      visibilityObserver?.disconnect();
-      rail.removeEventListener("touchstart", touchStart);
-      rail.removeEventListener("touchend", touchEnd);
-      rail.removeEventListener("touchcancel", touchEnd);
-      rail.removeEventListener("scroll", onScroll);
-    };
-  }, [canRotate, cycleItems.length]);
+  const railRef = useAutoSlider<HTMLDivElement>(items.map((item) => item.id).join("|"));
 
   return (
     <section ref={sectionRef} className={`${styles.section} scroll-section`} id="academy" aria-labelledby="home-news-title">
@@ -125,6 +62,7 @@ export default function HomeNewsSection() {
 
           return (
             <Link
+              data-slider-item
               className={styles.card}
               data-variant={(index % cycleItems.length) % 4}
               href={`/yenilikler/${encodeURIComponent(item.id)}`}

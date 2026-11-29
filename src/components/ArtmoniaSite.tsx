@@ -25,6 +25,7 @@ import HomeFaq from "@/components/HomeFaq";
 import HomeTestimonials from "@/components/HomeTestimonials";
 import HomeResultsSection from "@/components/HomeResultsSection";
 import HomeStudentWorks from "@/components/HomeStudentWorks";
+import { useAutoSlider } from "./useAutoSlider";
 import HomeHero from "@/components/HomeHero";
 // Moni is temporarily paused. Restore this import and the component below to resume.
 // import MoniGuide from "@/components/moni/MoniGuide";
@@ -646,6 +647,7 @@ const teacherPortraits = [
 
 function TeachersAtelier() {
   const copy = useSiteContentValue("home_page_copy", homePageCopy).teachers;
+  const sliderRef = useAutoSlider<HTMLDivElement>(copy.people.map((person) => person.name).join("|"));
   return (
     <section className="teacher-atelier scroll-section" id="teachers">
       <Reveal className="teacher-atelier-heading" variant="from-left">
@@ -653,7 +655,7 @@ function TeachersAtelier() {
         <h2>{copy.titleStart} <em>{copy.titleEmphasis}</em> {copy.titleEnd}</h2>
         <p>{copy.subtitle}</p>
       </Reveal>
-      <div className="teacher-poster-stage">
+      <div ref={sliderRef} className="teacher-poster-stage">
         {copy.people.map((teacher, index) => {
           const visual = teacherPortraits[index % teacherPortraits.length];
           const image = teacher.image ?? teacherPortraits[index]?.image;

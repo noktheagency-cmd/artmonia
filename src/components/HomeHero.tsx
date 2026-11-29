@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import CinematicVideo from "@/components/CinematicVideo";
 import { useSiteContentValue } from "@/components/SiteContentContext";
 import { homePageCopy } from "@/data/site-copy";
@@ -27,13 +27,13 @@ function ArrowUpRightIcon() {
 }
 
 export default function HomeHero() {
-  const [cardsOpen, setCardsOpen] = useState(false);
+  const [revealProgress, setRevealProgress] = useState(1);
+  const cardsOpen = revealProgress > 0;
   const heroRef = useRef<HTMLElement>(null);
   const heroAsset = videoExperience.hero;
   const copy = useSiteContentValue("home_page_copy", homePageCopy).hero;
 
   useEffect(() => {
-    let scrollOpen = false;
     let frame = 0;
 
     function updateReveal() {
@@ -41,14 +41,10 @@ export default function HomeHero() {
       const hero = heroRef.current;
       if (!hero) return;
 
-      // Separate opening/closing positions prevent touch momentum and small
-      // direction changes from reversing an unfinished transition.
+      // Tie the reveal directly to distance: reversing scroll retraces the same frames.
       const distance = Math.max(0, -hero.getBoundingClientRect().top);
-      const nextOpen = scrollOpen ? distance > 16 : distance >= 64;
-      if (nextOpen !== scrollOpen) {
-        scrollOpen = nextOpen;
-        setCardsOpen(nextOpen);
-      }
+      const fadeDistance = Math.max(1, hero.clientHeight * 0.5);
+      setRevealProgress(Math.max(0, Math.min(1, 1 - distance / fadeDistance)));
     }
 
     function handleScroll() {
@@ -83,6 +79,7 @@ export default function HomeHero() {
     <section
       ref={heroRef}
       className={cardsOpen ? `${styles.hero} ${styles.heroActive}` : styles.hero}
+      style={{ "--reveal-progress": revealProgress } as CSSProperties}
       aria-labelledby="home-hero-title"
       onPointerMove={handlePointerMove}
     >
@@ -108,12 +105,7 @@ export default function HomeHero() {
         <h1 id="home-hero-title">{copy.title}</h1>
       </div>
 
-      <div
-        className={cardsOpen ? `${styles.cards} ${styles.cardsOpen}` : styles.cards}
-        onKeyDown={(event) => {
-          if (event.key === "Escape") setCardsOpen(false);
-        }}
-      >
+      <div className={`${styles.cards} ${styles.scrollReveal}`}>
         <div className={styles.statueReveal}>
           <Image
             className={styles.statue}
@@ -124,17 +116,6 @@ export default function HomeHero() {
             sizes="(max-width: 760px) 260px, 540px"
             priority
           />
-          <button
-            className={styles.mobileStatueClose}
-            type="button"
-            aria-label="Heykəli bağla"
-            tabIndex={cardsOpen ? 0 : -1}
-            disabled={!cardsOpen}
-            onClick={() => {
-              if (!window.matchMedia("(max-width: 760px)").matches) return;
-              setCardsOpen(false);
-            }}
-          />
         </div>
 
         <article className={`${styles.card} ${styles.cardLeft}`}>
@@ -144,21 +125,12 @@ export default function HomeHero() {
           <p className={styles.cardText}>{copy.leftText}</p>
         </article>
 
-        <button
-          className={styles.cardAction}
-          type="button"
-          aria-label={cardsOpen ? "Kartları bağla" : "Kartları aç"}
-          aria-expanded={cardsOpen}
-          onClick={() => {
-            setCardsOpen((open) => !open);
-          }}
-        >
-        </button>
-
         <Link
           className={styles.revealCta}
           href="/muraciet"
           tabIndex={cardsOpen ? 0 : -1}
+          aria-hidden={!cardsOpen}
+          style={{ pointerEvents: cardsOpen ? "auto" : "none", visibility: cardsOpen ? "visible" : "hidden" }}
         >
           <span>{copy.cta}</span>
           <ArrowUpRightIcon />

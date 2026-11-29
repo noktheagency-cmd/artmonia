@@ -1009,3 +1009,64 @@
     transform: translate3d(0, 54px, 18px) rotateX(-3deg) scale(0.94);
   }
 }
+
+/* Scroll owns every reveal frame; no time-based transition may lag behind it. */
+.cards.scrollReveal::before {
+  opacity: var(--reveal-progress);
+  transform: translate(-50%, -50%) scale(calc(0.72 + 0.28 * var(--reveal-progress)));
+}
+.cards.scrollReveal::after {
+  opacity: calc(0.5 * (1 - var(--reveal-progress)));
+  transform: translateX(-50%) scaleY(calc(1 - 0.8 * var(--reveal-progress)));
+}
+.scrollReveal .statueReveal {
+  opacity: var(--reveal-progress);
+  transform: translate(-50%, calc(-50% - 32% * var(--reveal-progress))) scale(calc(0.48 + 0.62 * var(--reveal-progress)));
+}
+.scrollReveal .cardLeft {
+  transform: translate3d(calc(-1 * var(--paper-open-distance) * var(--reveal-progress)), 0, calc(24px * var(--reveal-progress))) rotateY(calc(-8deg * var(--reveal-progress))) rotateZ(calc(-0.7deg * var(--reveal-progress)));
+}
+.scrollReveal .cardRight {
+  transform: translate3d(calc(var(--paper-open-distance) * var(--reveal-progress)), 0, calc(24px * var(--reveal-progress))) rotateY(calc(8deg * var(--reveal-progress))) rotateZ(calc(0.7deg * var(--reveal-progress)));
+}
+.scrollReveal .cardLeft::after,
+.scrollReveal .cardRight::before {
+  opacity: var(--reveal-progress);
+}
+.scrollReveal .revealCta {
+  opacity: var(--reveal-progress);
+  transform: translate(-50%, calc(14px * (1 - var(--reveal-progress)))) scale(calc(0.92 + 0.08 * var(--reveal-progress)));
+}
+.cards.scrollReveal::before,
+.cards.scrollReveal::after,
+.scrollReveal .card,
+.scrollReveal .card::before,
+.scrollReveal .card::after,
+.scrollReveal .statueReveal {
+  transition: none;
+}
+.scrollReveal .revealCta {
+  transition: color 180ms ease, background-color 180ms ease;
+}
+@media (max-width: 760px) {
+  .scrollReveal .statueReveal {
+    transform: translate(-50%, -50%) scale(calc(0.48 + 0.52 * var(--reveal-progress)));
+  }
+  .scrollReveal .cardLeft {
+    transform: translate3d(calc(-1 * var(--paper-open-distance) * var(--reveal-progress)), 0, calc(18px * var(--reveal-progress))) rotateY(calc(-6deg * var(--reveal-progress))) rotateZ(calc(-0.45deg * var(--reveal-progress))) scale(calc(1 - 0.28 * var(--reveal-progress)));
+  }
+  .scrollReveal .cardRight {
+    transform: translate3d(calc(var(--paper-open-distance) * var(--reveal-progress)), 0, calc(18px * var(--reveal-progress))) rotateY(calc(6deg * var(--reveal-progress))) rotateZ(calc(0.45deg * var(--reveal-progress))) scale(calc(1 - 0.28 * var(--reveal-progress)));
+  }
+}
+@media (max-width: 360px) {
+  .scrollReveal .statueReveal {
+    transform: translate(-50%, -50%) scale(calc(0.48 + 0.56 * var(--reveal-progress)));
+  }
+  .scrollReveal .cardLeft {
+    transform: translate3d(0, calc(-54px * var(--reveal-progress)), calc(18px * var(--reveal-progress))) rotateX(calc(3deg * var(--reveal-progress))) scale(calc(1 - 0.06 * var(--reveal-progress)));
+  }
+  .scrollReveal .cardRight {
+    transform: translate3d(0, calc(54px * var(--reveal-progress)), calc(18px * var(--reveal-progress))) rotateX(calc(-3deg * var(--reveal-progress))) scale(calc(1 - 0.06 * var(--reveal-progress)));
+  }
+}

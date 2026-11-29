@@ -6,7 +6,7 @@ import { ArrowRight, Pause, Play } from "lucide-react";
 import { useState } from "react";
 import { useSiteContentValue } from "./SiteContentContext";
 import { useResultAos } from "./useResultAos";
-import { useAnimationVisibility } from "./useAnimationVisibility";
+import { useAutoSlider } from "./useAutoSlider";
 import { publishedBlog } from "@/lib/blog";
 import styles from "./BlogSection.module.css";
 
@@ -19,7 +19,7 @@ export default function BlogSection({ archive = false }: { archive?: boolean }) 
   const loop = latest.length ? Array.from({ length: Math.ceil(4 / latest.length) }, () => latest).flat() : [];
   const aosKey = `${archive}:${visible}:${posts.map((post) => post.id).join("|")}`;
   const sectionRef = useResultAos<HTMLElement>(aosKey);
-  const animationRef = useAnimationVisibility<HTMLDivElement>();
+  const animationRef = useAutoSlider<HTMLDivElement>(aosKey, !archive);
   if (!posts.length && !archive) return null;
   const Heading = archive ? "h1" : "h2";
   return <section ref={sectionRef} className={`${styles.section} ${archive ? styles.archive : ""}`} id="blog" aria-labelledby="blog-title">
@@ -27,7 +27,7 @@ export default function BlogSection({ archive = false }: { archive?: boolean }) 
     {!posts.length ? <p>Yeni yazılar tezliklə burada olacaq.</p> : <div ref={archive ? undefined : animationRef} className={archive ? undefined : styles.viewport}>
       <div className={archive ? styles.grid : styles.track} data-paused={paused}>
       {(archive ? [posts.slice(0, visible)] : [loop, loop]).map((group, copy) => <div className={archive ? styles.archiveGroup : styles.group} key={copy} aria-hidden={copy === 1 ? true : undefined}>
-      {group.map((post, index) => <article className={`${styles.card} ${archive ? styles.aosTarget : ""}`} data-aos={archive ? "fade-up" : undefined} key={`${post.id}-${index}`} aria-hidden={!archive && index >= latest.length ? true : undefined}>
+      {group.map((post, index) => <article data-slider-item className={`${styles.card} ${archive ? styles.aosTarget : ""}`} data-aos={archive ? "fade-up" : undefined} key={`${post.id}-${index}`} aria-hidden={!archive && index >= latest.length ? true : undefined}>
         <Link tabIndex={copy === 1 || (!archive && index >= latest.length) ? -1 : undefined} className={styles.cardLink} href={`/blog/${encodeURIComponent(post.id)}`}>
           <div className={styles.imageFrame}>
             {post.image ? <img className={styles.image} src={post.image} alt={post.imageAlt || post.title} loading="lazy" /> : <div className={styles.noImage}>Artmonia</div>}

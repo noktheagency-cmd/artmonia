@@ -37,3 +37,11 @@
   .storyGroup { padding-right: 0; }
   .storyGroup:nth-child(2) { display: none; }
 }
+
+/* One native scroll rail for touchpads, touch gestures and autoplay. */
+.storyGallery { overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.storyGallery::-webkit-scrollbar { display: none; }
+.storyGallery .storyTrack { animation: none; transform: none; will-change: auto; }
+.storyGallery .storyGroup { padding-right: 0; }
+.storyGallery .storyGroup[aria-hidden="true"], .storyGallery .videoCard[aria-hidden="true"] { display: none; }
+.storyGallery .videoCard { flex-shrink: 0; scroll-snap-align: start; }

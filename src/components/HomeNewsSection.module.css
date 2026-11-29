@@ -142,3 +142,6 @@
 :global(html.theme-dark) .section { color: var(--theme-text); }
 :global(html.theme-dark) .imageFrame { border-color: var(--theme-border); background: var(--theme-surface); }
 :global(html.theme-dark) .archiveAction a { border-color: var(--theme-border); color: var(--theme-text); background: var(--theme-surface); }
+
+.rail { scroll-snap-type: x mandatory; }
+.rail .card[aria-hidden="true"] { display: none; }

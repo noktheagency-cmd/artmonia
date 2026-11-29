@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, Pencil, Palette, UserRound } from "lucide-react";
@@ -9,6 +9,7 @@ import { useSiteContentValue } from "./SiteContentContext";
 import { studentWorks } from "@/data/student-works";
 import { canOptimizeImage } from "@/lib/image-optimization";
 import { newestWorks } from "@/lib/student-works";
+import { useAutoSlider } from "./useAutoSlider";
 import styles from "./HomeStudentWorks.module.css";
 
 export default function HomeStudentWorks({ archive = false }: { archive?: boolean }) {
@@ -19,12 +20,12 @@ export default function HomeStudentWorks({ archive = false }: { archive?: boolea
   const [selected, setSelected] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [page, setPage] = useState(1);
-  const rail = useRef<HTMLDivElement>(null);
   const category = selected && categories.includes(selected) ? selected : null;
   const filtered = category ? items.filter((item) => item.category.trim() === category) : items;
   const pages = Math.max(1, Math.ceil(filtered.length / 20));
   const currentPage = Math.min(page, pages);
   const visible = archive ? filtered.slice((currentPage - 1) * 20, currentPage * 20) : filtered;
+  const rail = useAutoSlider<HTMLDivElement>(`${category}:${visible.map((item) => item.id).join("|")}`, !archive);
   const icons = [Pencil, Palette, UserRound];
   function choose(value: string | null) {
     setPage(1);
@@ -54,7 +55,7 @@ export default function HomeStudentWorks({ archive = false }: { archive?: boolea
       </div>
       <div ref={rail} className={archive ? styles.archiveGrid : styles.rail} tabIndex={0} role="region" aria-label="Tələbə işləri qalereyası" onScroll={(event) => { const e = event.currentTarget; const max = e.scrollWidth - e.clientWidth; setProgress(max > 0 ? e.scrollLeft / max : 0); }}>
         {visible.map((item) => (
-          <article className={styles.card} key={item.id}>
+          <article data-slider-item className={styles.card} key={item.id}>
             <div className={styles.imageFrame}>
               {canOptimizeImage(item.image) ? (
                 <Image src={item.image} alt={`${item.name} — ${item.program}`} fill sizes="(max-width: 600px) 73vw, (max-width: 1000px) 33vw, 20vw" quality={90} loading="lazy" />

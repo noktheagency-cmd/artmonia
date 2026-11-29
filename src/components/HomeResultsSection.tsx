@@ -7,7 +7,7 @@ import { useSiteContentValue } from "./SiteContentContext";
 import ResultPortrait from "./ResultPortrait";
 import ResultCategories, { resultCategory } from "./ResultCategories";
 import { useResultAos } from "./useResultAos";
-import { useAnimationVisibility } from "./useAnimationVisibility";
+import { useAutoSlider } from "./useAutoSlider";
 import styles from "./HomeResultsSection.module.css";
 
 export default function HomeResultsSection() {
@@ -18,9 +18,9 @@ export default function HomeResultsSection() {
   const filteredStudents = activeCategory ? allStudents.filter((item) => resultCategory(item) === activeCategory) : allStudents;
   const students = filteredStudents.slice(0, 12);
   const sectionRef = useResultAos<HTMLElement>(`${activeCategory ?? "all"}:${students.length}`);
-  const animationRef = useAnimationVisibility<HTMLDivElement>();
   // Fill each loop even when only one or two results remain. Never restore deleted seed records.
   const loopStudents = students.length ? Array.from({ length: Math.max(1, Math.ceil(6 / students.length)) }, () => students).flat() : [];
+  const animationRef = useAutoSlider<HTMLDivElement>(`${activeCategory}:${students.map((item) => item.id).join("|")}`);
   if (!students.length) return null;
 
   return (
@@ -39,7 +39,7 @@ export default function HomeResultsSection() {
           {[0, 1].map((copy) => (
             <ul className={styles.group} key={copy} aria-hidden={copy === 1 ? true : undefined}>
               {loopStudents.map((student, index) => (
-                <li className={`${styles.card} ${styles.aosTarget}`} data-aos="fade-up" key={`${student.id}-${index}`} aria-hidden={index >= students.length ? true : undefined}>
+                <li data-slider-item className={`${styles.card} ${styles.aosTarget}`} data-aos="fade-up" key={`${student.id}-${index}`} aria-hidden={index >= students.length ? true : undefined}>
                   <ResultPortrait student={student} />
                   <div className={styles.caption}>
                     <h3>{student.title}</h3>

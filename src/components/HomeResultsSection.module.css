@@ -39,3 +39,11 @@
   .caption h3 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .aosTarget[data-aos-ready] { opacity: 1; transform: none; transition: none; } }
+
+/* One native scroll rail for touchpads, touch gestures and autoplay. */
+.viewport { overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.viewport::-webkit-scrollbar { display: none; }
+.viewport .track { animation: none; transform: none; will-change: auto; }
+.viewport .group { padding-right: 0; }
+.viewport .group[aria-hidden="true"], .viewport .card[aria-hidden="true"] { display: none; }
+.viewport .card { flex-shrink: 0; scroll-snap-align: start; }
