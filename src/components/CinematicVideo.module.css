@@ -76,3 +76,7 @@
     animation: none;
   }
 }
+
+/* The poster must not animate offscreen or underneath a playing video. */
+.frame:not([data-animation-visible]) .poster,
+.ready .poster { animation-play-state: paused; }

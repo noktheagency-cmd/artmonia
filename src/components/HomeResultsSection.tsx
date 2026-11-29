@@ -7,7 +7,7 @@ import { useSiteContentValue } from "./SiteContentContext";
 import ResultPortrait from "./ResultPortrait";
 import ResultCategories, { resultCategory } from "./ResultCategories";
 import { useResultAos } from "./useResultAos";
-import { useAutoSlider } from "./useAutoSlider";
+import { useAnimationVisibility } from "./useAnimationVisibility";
 import styles from "./HomeResultsSection.module.css";
 
 export default function HomeResultsSection() {
@@ -20,7 +20,7 @@ export default function HomeResultsSection() {
   const sectionRef = useResultAos<HTMLElement>(`${activeCategory ?? "all"}:${students.length}`);
   // Fill each loop even when only one or two results remain. Never restore deleted seed records.
   const loopStudents = students.length ? Array.from({ length: Math.max(1, Math.ceil(6 / students.length)) }, () => students).flat() : [];
-  const animationRef = useAutoSlider<HTMLDivElement>(`${activeCategory}:${students.map((item) => item.id).join("|")}`);
+  const animationRef = useAnimationVisibility<HTMLDivElement>(students.length > 0);
   if (!students.length) return null;
 
   return (

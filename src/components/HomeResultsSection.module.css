@@ -7,7 +7,8 @@
 .viewport:focus-visible { outline: 2px solid var(--brand-orange); outline-offset: 4px; }
 .track { display: flex; width: max-content; animation: travel 160s linear infinite; animation-play-state: paused; }
 .viewport[data-animation-visible] .track { animation-play-state: running; }
-.viewport:hover .track, .viewport:focus-within .track { animation-play-state: paused; }
+@media (hover: hover) { .viewport:hover .track { animation-play-state: paused; } }
+.viewport:focus-visible .track { animation-play-state: paused; }
 .group { display: flex; flex: none; gap: var(--gap); margin: 0; padding: 0 var(--gap) 0 0; list-style: none; }
 .card { position: relative; isolation: isolate; flex: 0 0 auto; width: calc((100cqw - 3.5 * var(--gap)) / 4.5); height: clamp(340px, 34vw, 470px); overflow: hidden; border-radius: 20px; background: #e8e3db; }
 .portrait { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background-color: #e8e3db; }
@@ -21,7 +22,7 @@
 @keyframes travel { to { transform: translateX(-50%); } }
 :global(html.theme-dark) .section { color: var(--theme-text); }
 @media (max-width: 1023px) { .card { width: calc((100cqw - 2.5 * var(--gap)) / 3.5); } }
-@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .viewport { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scrollbar-width: none; }
   .viewport::-webkit-scrollbar { display: none; }
   .track { animation: none; }
@@ -39,11 +40,3 @@
   .caption h3 { font-size: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { .aosTarget[data-aos-ready] { opacity: 1; transform: none; transition: none; } }
-
-/* One native scroll rail for touchpads, touch gestures and autoplay. */
-.viewport { overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scroll-snap-type: x mandatory; scrollbar-width: none; }
-.viewport::-webkit-scrollbar { display: none; }
-.viewport .track { animation: none; transform: none; will-change: auto; }
-.viewport .group { padding-right: 0; }
-.viewport .group[aria-hidden="true"], .viewport .card[aria-hidden="true"] { display: none; }
-.viewport .card { flex-shrink: 0; scroll-snap-align: start; }

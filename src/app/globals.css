@@ -22702,7 +22702,7 @@ html.theme-dark #problem .atelier-panel .transformation-grid article::after { co
   flex-direction: column;
   gap: 0;
   overflow: hidden !important;
-  padding: 9px !important;
+  padding: 5px !important;
   border: 1px solid color-mix(in srgb, var(--poster-pigment) 26%, white) !important;
   border-radius: 20px 8px 18px 9px !important;
   background: linear-gradient(155deg, rgba(255,255,255,.98), color-mix(in srgb, var(--poster-pigment) 5%, #fffdf8)) !important;
@@ -22796,6 +22796,18 @@ html.theme-dark .teacher-atelier .teacher-poster-caption p { color: var(--theme-
   .teacher-atelier .teacher-poster-image img { border-radius: 9px; }
   .teacher-atelier .teacher-poster-caption { min-height: 90px; padding: 14px 11px 8px !important; }
   .teacher-atelier .teacher-poster-caption p { font-size: 14px; }
+}
+
+/* Keep portrait captions content-sized, including the alternate card tones. */
+.teacher-atelier .teacher-poster-stage .teacher-poster-caption {
+  display: flex;
+  min-height: 0;
+  gap: 6px;
+  padding: 12px 13px 8px !important;
+}
+
+.teacher-atelier .teacher-poster-stage .teacher-poster-image {
+  padding: 3px;
 }
 
 /* Loose paint-stroke navigation: keep the links light and let the pigment mark active intent. */
@@ -23130,3 +23142,12 @@ html.theme-dark .site-header .mobile-drawer .mobile-nav { background: #17112f; c
   .site-header .mobile-drawer .mobile-nav,
   .mobile-drawer-backdrop { transition: none; }
 }
+
+/* Keep viewport-sized decoration static while the document scrolls. */
+.brush-field::before,
+.brush-field::after { animation: none; }
+
+/* Preserve animation progress, but stop painting the offscreen orbit and sketch. */
+#problem:not([data-animation-visible]) *,
+#problem:not([data-animation-visible]) *::before,
+#problem:not([data-animation-visible]) *::after { animation-play-state: paused; }

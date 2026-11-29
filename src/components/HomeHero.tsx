@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAnimationVisibility } from "./useAnimationVisibility";
 import CinematicVideo from "@/components/CinematicVideo";
 import { useSiteContentValue } from "@/components/SiteContentContext";
 import { homePageCopy } from "@/data/site-copy";
@@ -27,14 +28,20 @@ function ArrowUpRightIcon() {
 }
 
 export default function HomeHero() {
-  const [revealProgress, setRevealProgress] = useState(1);
-  const cardsOpen = revealProgress > 0;
-  const heroRef = useRef<HTMLElement>(null);
+  const [cardsOpen, setCardsOpen] = useState(false);
+  const heroRef = useAnimationVisibility<HTMLElement>();
+  const cardsRef = useRef<HTMLDivElement>(null);
   const heroAsset = videoExperience.hero;
   const copy = useSiteContentValue("home_page_copy", homePageCopy).hero;
 
   useEffect(() => {
     let frame = 0;
+    let introFrame = 0;
+    let introProgress = 0;
+    let lastProgress = -1;
+    let lastOpen = false;
+    const introStart = performance.now() + 450;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     function updateReveal() {
       frame = 0;
@@ -44,7 +51,24 @@ export default function HomeHero() {
       // Tie the reveal directly to distance: reversing scroll retraces the same frames.
       const distance = Math.max(0, -hero.getBoundingClientRect().top);
       const fadeDistance = Math.max(1, hero.clientHeight * 0.5);
-      setRevealProgress(Math.max(0, Math.min(1, 1 - distance / fadeDistance)));
+      const progress = reducedMotion ? 1 : introProgress * Math.max(0, Math.min(1, 1 - distance / fadeDistance));
+      // Transient animation values must not rerender the hero and video every frame.
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+      cardsRef.current?.style.setProperty("--reveal-progress", progress.toFixed(4));
+      const open = progress > 0;
+      if (open !== lastOpen) {
+        lastOpen = open;
+        setCardsOpen(open);
+      }
+    }
+
+    function animateIntro(now: number) {
+      const progress = Math.max(0, Math.min(1, (now - introStart) / 650));
+      // Start with joined cards, then reveal with the former hover easing.
+      introProgress = reducedMotion ? (now >= introStart ? 1 : 0) : 1 - Math.pow(1 - progress, 3);
+      handleScroll();
+      if (progress < 1) introFrame = window.requestAnimationFrame(animateIntro);
     }
 
     function handleScroll() {
@@ -56,13 +80,15 @@ export default function HomeHero() {
     window.addEventListener("pageshow", handleScroll);
     // Synchronize restored scroll positions as well as fresh page loads.
     updateReveal();
+    introFrame = window.requestAnimationFrame(animateIntro);
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleScroll);
       window.removeEventListener("pageshow", handleScroll);
       window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(introFrame);
     };
-  }, []);
+  }, [heroRef]);
 
   function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
     if (event.pointerType !== "mouse") return;
@@ -79,7 +105,6 @@ export default function HomeHero() {
     <section
       ref={heroRef}
       className={cardsOpen ? `${styles.hero} ${styles.heroActive}` : styles.hero}
-      style={{ "--reveal-progress": revealProgress } as CSSProperties}
       aria-labelledby="home-hero-title"
       onPointerMove={handlePointerMove}
     >
@@ -105,7 +130,7 @@ export default function HomeHero() {
         <h1 id="home-hero-title">{copy.title}</h1>
       </div>
 
-      <div className={`${styles.cards} ${styles.scrollReveal}`}>
+      <div ref={cardsRef} className={`${styles.cards} ${styles.scrollReveal}`}>
         <div className={styles.statueReveal}>
           <Image
             className={styles.statue}

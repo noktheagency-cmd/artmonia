@@ -108,6 +108,7 @@ export default function CinematicVideo({
     <div
       ref={frameRef}
       className={`${styles.frame} ${isReady ? styles.ready : ""} ${className}`}
+      data-animation-visible={inView && motionAllowed ? "" : undefined}
       aria-hidden="true"
     >
       <picture className={styles.poster}>

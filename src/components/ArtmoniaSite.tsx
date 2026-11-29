@@ -26,6 +26,7 @@ import HomeTestimonials from "@/components/HomeTestimonials";
 import HomeResultsSection from "@/components/HomeResultsSection";
 import HomeStudentWorks from "@/components/HomeStudentWorks";
 import { useAutoSlider } from "./useAutoSlider";
+import { useAnimationVisibility } from "./useAnimationVisibility";
 import HomeHero from "@/components/HomeHero";
 // Moni is temporarily paused. Restore this import and the component below to resume.
 // import MoniGuide from "@/components/moni/MoniGuide";
@@ -131,35 +132,9 @@ function Reveal({
 }
 
 function BrushField() {
-  const fieldRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const field = fieldRef.current;
-    if (!field) return;
-    let frame = 0;
-    let x = 50;
-    let y = 50;
-    const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      x = (event.clientX / window.innerWidth) * 100;
-      y = (event.clientY / window.innerHeight) * 100;
-      if (frame) return;
-      frame = window.requestAnimationFrame(() => {
-        frame = 0;
-        field.style.setProperty("--mx", `${x.toFixed(1)}%`);
-        field.style.setProperty("--my", `${y.toFixed(1)}%`);
-      });
-    };
-    window.addEventListener("pointermove", onMove);
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", onMove);
-    };
-  }, []);
 
   return (
     <div
-      ref={fieldRef}
       className="brush-field"
       aria-hidden="true"
     >
@@ -198,11 +173,12 @@ function useTiltTargets() {
 }
 
 function ProblemTransformation() {
+  const animationRef = useAnimationVisibility<HTMLElement>();
   const dynamicPainPoints = useSiteContentValue("pain_points", painPoints);
   const benefits = useSiteContentValue("transformations", transformationDefaults);
   const copy = useSiteContentValue("home_page_copy", homePageCopy).problem;
   return (
-    <section className="split-band scroll-section" id="problem">
+    <section ref={animationRef} className="split-band scroll-section" id="problem">
       <Reveal className="problem-showcase" variant="boom">
         <div className="problem-orbit" aria-label="Artmonia problemlər karuseli">
           <div className="orbit-aura" />
