@@ -62,7 +62,6 @@ export default function NewsPage({
         <header className={styles.intro}>
           <div className={styles.introCopy}>
             <h1>{copy.title}</h1>
-            <span className={styles.titleStroke} aria-hidden="true" />
             <p>{copy.intro}</p>
           </div>
 

@@ -7,7 +7,7 @@
   gap: 10px;
   max-width: 100%;
   min-height: 48px;
-  padding: 10px 21px 10px 15px;
+  padding: 10px 21px;
   overflow-wrap: anywhere;
   border: 1px solid color-mix(in srgb, var(--tab-pigment) 24%, white);
   border-radius: 19px 25px 17px 23px / 18px 20px 22px 19px;
@@ -20,16 +20,6 @@
   cursor: pointer;
   transition: background-color .2s, border-color .2s, box-shadow .2s, color .2s;
 }
-.filters button::before {
-  flex: none;
-  width: 15px;
-  height: 19px;
-  border-radius: 44% 56% 37% 63% / 58% 34% 66% 42%;
-  background: var(--tab-pigment);
-  box-shadow: 2px 1px 0 color-mix(in srgb, var(--tab-pigment) 28%, white);
-  content: "";
-  transform: rotate(-24deg);
-}
 .filters button:nth-child(4n + 2) { --tab-pigment: #f28e14; border-radius: 25px 17px 22px 18px / 20px 18px 19px 22px; }
 .filters button:nth-child(4n + 3) { --tab-pigment: #8b79c7; border-radius: 17px 23px 19px 25px / 21px 18px 23px 17px; }
 .filters button:nth-child(4n + 4) { --tab-pigment: #d78672; border-radius: 22px 18px 25px 16px / 17px 23px 19px 21px; }
@@ -40,7 +30,6 @@
   background: linear-gradient(125deg, #29205b, #453078);
   box-shadow: 0 4px 0 rgba(41,32,91,.18), inset 0 1px rgba(255,255,255,.14);
 }
-.filters button[aria-pressed="true"]::before { background: linear-gradient(145deg, #ffd28d, #f28e14); box-shadow: 2px 1px 0 rgba(255,255,255,.28); }
 .filters button:focus-visible { outline: 3px solid var(--brand-orange); outline-offset: 3px; }
 :global(html.theme-dark) .filters button {
   border-color: color-mix(in srgb, var(--tab-pigment) 42%, var(--theme-border));
@@ -51,6 +40,5 @@
 :global(html.theme-dark) .filters button[aria-pressed="true"] { border-color: #7545dc; color: #fff; background: linear-gradient(125deg, #50318e, #7545dc); }
 @media (max-width: 639px) {
   .filters { gap: 8px; }
-  .filters button { min-height: 42px; gap: 8px; padding: 8px 14px 8px 11px; font-size: 13px; }
-  .filters button::before { width: 12px; height: 16px; }
+  .filters button { min-height: 42px; gap: 8px; padding: 8px 14px; font-size: 13px; }
 }

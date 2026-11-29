@@ -26,14 +26,12 @@ export default function HomeFaq() {
             >
               <span className={styles.number} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <span>{item.q}</span>
-              <svg className={styles.palette} viewBox="0 0 48 48" aria-hidden="true">
-                <path className={styles.paletteBody} d="M23.8 4.5C13 4.5 4.5 12.1 4.5 21.7c0 9.1 7.1 16.1 16.8 16.1h3.2c2.5 0 4.2-2.2 3.5-4.5-.6-2 .9-3.8 3-3.8h3.1c5.5 0 9.4-3.6 9.4-8.6 0-9.3-8.9-16.4-19.7-16.4Z" />
-                <circle className={styles.paintDot} cx="14" cy="19" r="2.4" />
-                <circle className={styles.paintDot} cx="21" cy="13" r="2.4" />
-                <circle className={styles.paintDot} cx="29" cy="14" r="2.4" />
-                <circle className={styles.paintDot} cx="35" cy="20" r="2.4" />
-                <circle className={styles.thumbHole} cx="14" cy="29" r="3.2" />
-              </svg>
+              <span className={styles.toggle} aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12h14" />
+                  {openIndex !== index && <path d="M12 5v14" />}
+                </svg>
+              </span>
             </button>
             <div id={`${id}-answer-${index}`} className={styles.answerPanel} aria-hidden={openIndex !== index}>
               <div className={styles.answerInner}><p className={styles.answer}>{item.a}</p></div>

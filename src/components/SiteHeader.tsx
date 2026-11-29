@@ -37,13 +37,10 @@ function ChevronIcon() {
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 48 48" className={open ? "menu-palette is-open" : "menu-palette"}>
-      <path className="menu-palette-body" d="M23.8 4.5C13 4.5 4.5 12.1 4.5 21.7c0 9.1 7.1 16.1 16.8 16.1h3.2c2.5 0 4.2-2.2 3.5-4.5-.6-2 .9-3.8 3-3.8h3.1c5.5 0 9.4-3.6 9.4-8.6 0-9.3-8.9-16.4-19.7-16.4Z" />
-      <circle cx="14" cy="19" r="2.4" fill="#8960ca" />
-      <circle cx="21" cy="13" r="2.4" fill="#d59342" />
-      <circle cx="29" cy="14" r="2.4" fill="#55a294" />
-      <circle cx="35" cy="20" r="2.4" fill="#c47791" />
-      <circle className="menu-palette-thumb" cx="14" cy="29" r="3.2" />
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="menu-svg">
+      <path className={open ? "line line-one open" : "line line-one"} d="M4 7h16" />
+      <path className={open ? "line line-two open" : "line line-two"} d="M4 12h16" />
+      <path className={open ? "line line-three open" : "line line-three"} d="M4 17h16" />
     </svg>
   );
 }
@@ -66,23 +63,34 @@ function childHref(parentHref: string, label: string) {
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [entered, setEntered] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const headerRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
   useEffect(() => {
-    if (!open) return;
-    const closeOutside = (event: PointerEvent) => {
-      if (!headerRef.current?.contains(event.target as Node)) setOpen(false);
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (!open) {
+      setEntered(false);
+      const timer = window.setTimeout(() => dialog.close(), 420);
+      return () => window.clearTimeout(timer);
+    }
+    dialog.showModal();
+    // Establish the off-screen position before starting the slide-in transition.
+    dialog.querySelector("nav")?.getBoundingClientRect();
+    dialog.querySelector<HTMLButtonElement>(".mobile-drawer-close")?.focus();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = window.requestAnimationFrame(() => setEntered(true));
+    const desktop = window.matchMedia("(min-width: 981px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
     };
-    const escape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-        headerRef.current?.querySelector<HTMLButtonElement>(".menu-button")?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", closeOutside);
-    document.addEventListener("keydown", escape);
-    return () => { document.removeEventListener("pointerdown", closeOutside); document.removeEventListener("keydown", escape); };
   }, [open]);
 
   useEffect(() => {
@@ -236,7 +244,20 @@ export default function SiteHeader() {
         <MenuIcon open={open} />
       </button>
 
-      <nav id="mobile-navigation" className={open ? "mobile-nav open" : "mobile-nav"} aria-label="Mobil naviqasiya">
+      <dialog
+        ref={dialogRef}
+        className={entered ? "mobile-drawer is-open" : "mobile-drawer"}
+        aria-label="Mobil menyu"
+        onCancel={(event) => { event.preventDefault(); setOpen(false); }}
+      >
+        <button className="mobile-drawer-backdrop" type="button" tabIndex={-1} aria-label="Menyunu bağla" onClick={() => setOpen(false)} />
+        <nav id="mobile-navigation" className={entered ? "mobile-nav open" : "mobile-nav"} aria-label="Mobil naviqasiya">
+          <div className="mobile-drawer-heading">
+            <span>Menyu</span>
+            <button className="mobile-drawer-close" type="button" aria-label="Menyunu bağla" onClick={() => setOpen(false)}>
+              <MenuIcon open />
+            </button>
+          </div>
         {navigation.map((item) => (
           <div className={item.hasDropdown ? "mobile-program-group" : undefined} key={item.label}>
             <Link href={item.href} onClick={() => setOpen(false)}>
@@ -256,7 +277,8 @@ export default function SiteHeader() {
         <Link className="mobile-cta" href="/muraciet" onClick={() => setOpen(false)}>
           {copy.applicationCta} <ArrowIcon />
         </Link>
-      </nav>
+        </nav>
+      </dialog>
     </header>
   );
 }

@@ -26,7 +26,8 @@ import HomeTestimonials from "@/components/HomeTestimonials";
 import HomeResultsSection from "@/components/HomeResultsSection";
 import HomeStudentWorks from "@/components/HomeStudentWorks";
 import HomeHero from "@/components/HomeHero";
-import MoniGuide from "@/components/moni/MoniGuide";
+// Moni is temporarily paused. Restore this import and the component below to resume.
+// import MoniGuide from "@/components/moni/MoniGuide";
 import CinematicVideo from "@/components/CinematicVideo";
 import { SiteContentProvider, useSiteContentValue } from "@/components/SiteContentContext";
 import { videoExperience } from "@/data/videoExperience";
@@ -885,7 +886,7 @@ function ArtmoniaSiteInner({ privacyPolicyPublished }: { privacyPolicyPublished:
       <BrushField />
       <SiteHeader />
       <HomeHero />
-      <MoniGuide />
+      {/* Moni is temporarily paused: <MoniGuide /> */}
       <main>
         <HomeNewsSection />
         <HomeResultsSection />

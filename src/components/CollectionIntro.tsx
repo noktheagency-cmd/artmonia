@@ -12,7 +12,6 @@ export default function CollectionIntro({ title, description, backHome, animate 
     <section ref={sectionRef} className="collection-intro" aria-labelledby="collection-title">
       <div className={`collection-intro-title ${animationClass}`} data-aos={animate ? "fade-up" : undefined}>
         <h1 id="collection-title">{title}</h1>
-        <span aria-hidden="true" />
       </div>
       <div className={`collection-intro-copy ${animationClass}`} data-aos={animate ? "fade-up" : undefined}>
         <p>{description}</p>

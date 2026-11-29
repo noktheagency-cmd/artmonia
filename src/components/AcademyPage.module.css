@@ -132,16 +132,6 @@
   white-space: nowrap;
 }
 
-.titleStroke {
-  display: block;
-  width: 86px;
-  height: 5px;
-  margin: 28px 0 0 5px;
-  border-radius: 50%;
-  background: var(--brand-orange);
-  transform: rotate(-3deg) skewX(-25deg);
-}
-
 .interiorCopy {
   grid-column: 1;
   align-self: start;
@@ -562,11 +552,6 @@
     font-size: clamp(48px, 15vw, 62px);
   }
 
-  .titleStroke {
-    width: 64px;
-    margin-top: 20px;
-  }
-
   .interiorCopy {
     grid-column: 1;
     padding-left: 18px;
@@ -799,3 +784,15 @@
 :global(html.theme-dark) .footer a {
   color: var(--theme-text);
 }
+
+/* Touch users control the gallery directly. */
+@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .galleryRail { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scrollbar-width: none; }
+  .galleryRail::-webkit-scrollbar { display: none; }
+  .galleryTrack { animation: none; transform: none; will-change: auto; }
+  .galleryGroup { padding-right: 0; }
+  .galleryGroup[aria-hidden="true"] { display: none; }
+  .galleryCard { width: calc((100cqw - 72px) / 4); flex: 0 0 auto; scroll-snap-align: start; }
+}
+@media (max-width: 760px) { .galleryCard { width: calc((100cqw - 16px) / 2); } }
+@media (max-width: 480px) { .galleryCard { width: 80cqw; } }

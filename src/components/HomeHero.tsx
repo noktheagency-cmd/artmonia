@@ -9,8 +9,6 @@ import { homePageCopy } from "@/data/site-copy";
 import { videoExperience } from "@/data/videoExperience";
 import styles from "./HomeHero.module.css";
 
-const desktopHoverQuery = "(min-width: 761px) and (hover: hover) and (pointer: fine)";
-
 function DownArrowIcon() {
   return (
     <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -30,12 +28,42 @@ function ArrowUpRightIcon() {
 
 export default function HomeHero() {
   const [cardsOpen, setCardsOpen] = useState(false);
-  const hoverCloseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const heroRef = useRef<HTMLElement>(null);
   const heroAsset = videoExperience.hero;
   const copy = useSiteContentValue("home_page_copy", homePageCopy).hero;
 
-  useEffect(() => () => {
-    if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
+  useEffect(() => {
+    let lastScrollY = Math.max(0, window.scrollY);
+    let frame = 0;
+
+    function updateReveal() {
+      frame = 0;
+      const scrollY = Math.max(0, window.scrollY);
+      const delta = scrollY - lastScrollY;
+      const hero = heroRef.current;
+      if (!hero) return;
+
+      // Ignore tiny touch/trackpad movements so the reveal does not flicker.
+      if (scrollY === 0) {
+        setCardsOpen(false);
+      } else if (Math.abs(delta) < 10) {
+        return;
+      } else {
+        const bounds = hero.getBoundingClientRect();
+        setCardsOpen(delta > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight);
+      }
+      lastScrollY = scrollY;
+    }
+
+    function handleScroll() {
+      if (!frame) frame = window.requestAnimationFrame(updateReveal);
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   function handlePointerMove(event: React.PointerEvent<HTMLElement>) {
@@ -51,6 +79,7 @@ export default function HomeHero() {
 
   return (
     <section
+      ref={heroRef}
       className={cardsOpen ? `${styles.hero} ${styles.heroActive}` : styles.hero}
       aria-labelledby="home-hero-title"
       onPointerMove={handlePointerMove}
@@ -79,21 +108,6 @@ export default function HomeHero() {
 
       <div
         className={cardsOpen ? `${styles.cards} ${styles.cardsOpen}` : styles.cards}
-        onPointerEnter={(event) => {
-          if (event.pointerType === "mouse" && window.matchMedia(desktopHoverQuery).matches) {
-            if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
-            setCardsOpen(true);
-          }
-        }}
-        onPointerLeave={(event) => {
-          if (event.pointerType === "mouse" && window.matchMedia(desktopHoverQuery).matches) {
-            if (hoverCloseTimer.current) clearTimeout(hoverCloseTimer.current);
-            hoverCloseTimer.current = setTimeout(() => setCardsOpen(false), 120);
-          }
-        }}
-        onBlur={(event) => {
-          if (window.matchMedia(desktopHoverQuery).matches && !event.currentTarget.contains(event.relatedTarget)) setCardsOpen(false);
-        }}
         onKeyDown={(event) => {
           if (event.key === "Escape") setCardsOpen(false);
         }}
@@ -133,7 +147,7 @@ export default function HomeHero() {
           type="button"
           aria-label={cardsOpen ? "Kartları bağla" : "Kartları aç"}
           aria-expanded={cardsOpen}
-          onClick={(event) => {
+          onClick={() => {
             setCardsOpen((open) => !open);
           }}
         >

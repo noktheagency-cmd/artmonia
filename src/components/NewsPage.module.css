@@ -41,7 +41,6 @@
   letter-spacing: -0.065em;
 }
 
-.titleStroke,
 .cardStroke {
   display: block;
   width: 48px;
@@ -52,7 +51,7 @@
 
 .introCopy > p {
   max-width: 610px;
-  margin: 0;
+  margin: 28px 0 0;
   color: rgba(12, 2, 89, 0.72);
   font-size: clamp(1rem, 1.45vw, 1.17rem);
   line-height: 1.65;
@@ -516,10 +515,6 @@
 
   .intro h1 {
     font-size: clamp(4.2rem, 22vw, 5.8rem);
-  }
-
-  .titleStroke {
-    margin: 21px 0 18px;
   }
 
   .introCopy > p {

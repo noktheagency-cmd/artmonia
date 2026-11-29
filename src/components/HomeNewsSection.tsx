@@ -5,7 +5,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { newsItems } from "@/data/site";
 import { homePageCopy } from "@/data/site-copy";
 import { useSiteContentValue } from "@/components/SiteContentContext";
@@ -30,7 +30,6 @@ function Arrow() {
 
 export default function HomeNewsSection() {
   const railRef = useRef<HTMLDivElement | null>(null);
-  const [paused, setPaused] = useState(false);
   const dynamicItems = useSiteContentValue("news_items", newsItems);
   const copy = useSiteContentValue("home_page_copy", homePageCopy).news;
   const items = useMemo(() => {
@@ -49,12 +48,20 @@ export default function HomeNewsSection() {
 
   useEffect(() => {
     const rail = railRef.current;
-    if (!rail || !canRotate || paused) return;
+    if (!rail || !canRotate) return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let touching = false;
+    let resumeAfter = 0;
     let visible = !("IntersectionObserver" in window);
     const touchStart = () => { touching = true; };
-    const touchEnd = () => { touching = false; };
+    const touchEnd = () => {
+      touching = false;
+      resumeAfter = performance.now() + 1500;
+    };
+    const onScroll = () => {
+      if (touching || performance.now() < resumeAfter) resumeAfter = performance.now() + 1500;
+    };
+    rail.addEventListener("scroll", onScroll, { passive: true });
     rail.addEventListener("touchstart", touchStart, { passive: true });
     rail.addEventListener("touchend", touchEnd, { passive: true });
     rail.addEventListener("touchcancel", touchEnd, { passive: true });
@@ -74,7 +81,7 @@ export default function HomeNewsSection() {
     let position = rail.scrollLeft;
     let lastScrollLeft = position;
     const tick = (time: number) => {
-      if (cycle <= 0 || !visible || reduced.matches || document.hidden || touching || rail.contains(document.activeElement)) {
+      if (cycle <= 0 || !visible || reduced.matches || document.hidden || touching || time < resumeAfter || rail.contains(document.activeElement)) {
         previousTime = undefined;
       } else {
         const scrollLeft = rail.scrollLeft;
@@ -100,8 +107,9 @@ export default function HomeNewsSection() {
       rail.removeEventListener("touchstart", touchStart);
       rail.removeEventListener("touchend", touchEnd);
       rail.removeEventListener("touchcancel", touchEnd);
+      rail.removeEventListener("scroll", onScroll);
     };
-  }, [canRotate, cycleItems.length, paused]);
+  }, [canRotate, cycleItems.length]);
 
   return (
     <section ref={sectionRef} className={`${styles.section} scroll-section`} id="academy" aria-labelledby="home-news-title">
@@ -109,17 +117,11 @@ export default function HomeNewsSection() {
         <div>
           <h2 id="home-news-title">{copy.title}</h2>
         </div>
-        {canRotate && (
-          <button type="button" className={styles.rotationControl} onClick={() => setPaused(!paused)}>
-            {paused ? "Davam et" : "Dayandır"}
-          </button>
-        )}
       </div>
 
       <div className={styles.rail} ref={railRef} aria-label="Son yeniliklər">
         {loopItems.map((item, index) => {
           const image = getNewsImages(item, index % items.length)[0];
-          const isResultPoster = image.includes("/assets/news-clean/");
 
           return (
             <Link
@@ -135,7 +137,7 @@ export default function HomeNewsSection() {
                 <span className={styles.image}>
                   {canOptimizeImage(image) ? (
                     <Image
-                      className={`${styles.imageMain} ${isResultPoster ? styles.resultPoster : ""}`}
+                      className={styles.imageMain}
                       src={image}
                       alt={item.title}
                       fill
@@ -145,18 +147,13 @@ export default function HomeNewsSection() {
                     />
                   ) : (
                     <img
-                      className={`${styles.imageMain} ${isResultPoster ? styles.resultPoster : ""}`}
+                      className={styles.imageMain}
                       src={image}
                       alt={item.title}
                       loading="lazy"
                       decoding="async"
                     />
                   )}
-                </span>
-                <span className={styles.caption}>
-                  <small>{item.category || "Atelye qeydləri"}</small>
-                  <strong>{item.title}</strong>
-                  <i aria-hidden="true" />
                 </span>
               </span>
             </Link>

@@ -75,22 +75,23 @@
   transition: transform 320ms ease, background-color 320ms ease;
 }
 .open .number { transform: rotate(-8deg) scale(1.06); background: color-mix(in srgb, var(--palette-accent) 22%, white); }
-.palette {
-  width: 48px;
-  height: 48px;
+.toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
   justify-self: end;
-  overflow: visible;
-  filter: drop-shadow(0 3px 3px rgba(52, 35, 92, .08));
-  transform: rotate(-8deg);
-  transition: transform 480ms cubic-bezier(.2,.8,.2,1), filter 480ms ease;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
 }
-.paletteBody { fill: #fffdfa; stroke: var(--palette-accent); stroke-width: 1.8; stroke-linejoin: round; }
-.paintDot { fill: var(--palette-accent); opacity: .77; }
-.paintDot:nth-of-type(3) { fill: #d99b4c; }
-.paintDot:nth-of-type(4) { fill: #8c65c9; }
-.paintDot:nth-of-type(5) { fill: #66a797; }
-.thumbHole { fill: #f7f2fb; stroke: color-mix(in srgb, var(--palette-accent) 62%, white); stroke-width: 1.2; }
-.open .palette { transform: rotate(8deg) scale(1.08); filter: drop-shadow(0 5px 5px color-mix(in srgb, var(--palette-accent) 25%, transparent)); }
+.toggle svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
 
 .answerPanel {
   display: grid;
@@ -117,8 +118,6 @@
 :global(html.theme-dark) .title { color: var(--theme-text); }
 :global(html.theme-dark) .item { background-color: #1c1730; border-color: color-mix(in srgb, var(--palette-accent) 26%, #393047); }
 :global(html.theme-dark) .question { color: var(--theme-text); }
-:global(html.theme-dark) .paletteBody { fill: #1c1730; }
-:global(html.theme-dark) .thumbHole { fill: #29223c; }
 
 @media (max-width: 600px) {
   .section { width: calc(100% - 32px); }
@@ -127,11 +126,11 @@
   .item { border-radius: 20px; }
   .question { grid-template-columns: 32px minmax(0, 1fr) 42px; min-height: 70px; gap: 12px; padding: 12px 14px; }
   .number { width: 30px; height: 30px; font-size: 12px; }
-  .palette { width: 40px; height: 40px; }
+  .toggle { width: 32px; height: 32px; }
   .answer { padding-right: 18px; padding-left: 58px; font-size: 14px; }
   .open .answer { padding-bottom: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .item, .number, .palette, .answerPanel, .answer { transition-duration: .01ms; }
+  .item, .number, .answerPanel, .answer { transition-duration: .01ms; }
 }

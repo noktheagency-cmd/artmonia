@@ -6,6 +6,8 @@ import { allowMoniRequest, moniCourses, readModelPlan, readMoniProfile, signMoni
 export const runtime = "nodejs";
 export const maxDuration = 30;
 const failure = (error: string, status: number) => NextResponse.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
+// Keep the API paused on every host, including Render, until Moni is resumed.
+const MONI_PAUSED = true;
 
 function isSameOrigin(request: Request) {
   const origin = request.headers.get("origin");
@@ -23,6 +25,7 @@ function isSameOrigin(request: Request) {
 }
 
 export async function POST(request: Request) {
+  if (MONI_PAUSED) return failure("Moni hazırda aktiv deyil.", 503);
   if (!isSameOrigin(request)) return failure("Sorğu qəbul edilmədi.", 403);
   if (!process.env.OPENROUTER_API_KEY) return failure("Moni hazırda dincəlir. Konsultasiya forması ilə davam edə bilərsən.", 503);
   const ip = request.headers.get("x-vercel-forwarded-for") || request.headers.get("x-forwarded-for") || "local";

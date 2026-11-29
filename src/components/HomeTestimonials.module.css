@@ -28,3 +28,13 @@
 @media (max-width: 1000px) { .card { width: calc((100cqw - 22px) / 2); } }
 @media (max-width: 560px) { .section { width: calc(100% - 32px); } .card { width: 85cqw; padding: 24px; } }
 @media (prefers-reduced-motion: reduce) { .track { animation-duration: 180s; } }
+
+/* Native touch scrolling replaces the automatic loop on mobile. */
+@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .viewport { overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom; scrollbar-width: none; }
+  .viewport::-webkit-scrollbar { display: none; }
+  .track { animation: none; transform: none; }
+  .group { padding-right: 0; }
+  .group[aria-hidden="true"] { display: none; }
+  .card { flex-shrink: 0; scroll-snap-align: start; }
+}

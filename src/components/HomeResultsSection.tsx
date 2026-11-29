@@ -30,20 +30,19 @@ export default function HomeResultsSection() {
           <h2 id="home-results-title">Nəticələr</h2>
         </div>
       </div>
-      <ResultCategories className={styles.aosTarget} dataAos items={allStudents} selected={activeCategory} onSelect={setCategory} />
-      <div ref={animationRef} key={activeCategory} className={`${styles.viewport} ${styles.aosTarget}`} data-aos="fade-up" tabIndex={0} aria-label={`${filteredStudents.length} tələbə nəticəsi`}>
-        <div className={styles.track}>
+      <ResultCategories className={styles.aosTarget} dataAos items={allStudents} selected={activeCategory} onSelect={(nextCategory) => {
+        setCategory(nextCategory);
+        animationRef.current?.scrollTo({ left: 0, behavior: "instant" });
+      }} />
+      <div ref={animationRef} className={`${styles.viewport} ${styles.aosTarget}`} data-aos="fade-up" tabIndex={0} aria-label={`${filteredStudents.length} tələbə nəticəsi`}>
+        <div key={activeCategory} className={styles.track}>
           {[0, 1].map((copy) => (
             <ul className={styles.group} key={copy} aria-hidden={copy === 1 ? true : undefined}>
               {loopStudents.map((student, index) => (
                 <li className={`${styles.card} ${styles.aosTarget}`} data-aos="fade-up" key={`${student.id}-${index}`} aria-hidden={index >= students.length ? true : undefined}>
-                  <div className={styles.cardMeta} aria-hidden="true"><span>ARTMONIA · TƏLƏBƏ İŞİ</span><span>{String((index % students.length) + 1).padStart(2, "0")}</span></div>
                   <ResultPortrait student={student} />
                   <div className={styles.caption}>
-                    <span className={styles.category}>{resultCategory(student)}</span>
                     <h3>{student.title}</h3>
-                    <p>{student.subtitle}</p>
-                    <i className={styles.brushStroke} aria-hidden="true" />
                   </div>
                 </li>
               ))}
