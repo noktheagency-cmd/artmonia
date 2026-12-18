@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { getApprovedMobilePrivacyPolicy } from "@/lib/mobile-privacy-policy";
 import { managedMetadata } from "@/lib/managed-metadata";
 import styles from "./policy.module.css";
@@ -18,7 +19,7 @@ export default async function MobilePrivacyPolicyPage() {
   return (
     <main className={styles.page}>
       <article className={styles.article}>
-        <Markdown>{policy}</Markdown>
+        <Markdown remarkPlugins={[remarkGfm]}>{policy}</Markdown>
       </article>
     </main>
   );

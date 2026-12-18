@@ -896,6 +896,8 @@ function AuditPrivacyFooter({ privacyPolicyPublished }: { privacyPolicyPublished
       <div className="footer-bottom scroll-block" data-scroll-order="2">
         <span>{global.copyright}</span>
         {privacyPolicyPublished ? <Link href="/mexfilik-siyaseti">Məxfilik siyasəti</Link> : null}
+        <Link href="/istifade-sertleri">İstifadə şərtləri</Link>
+        <Link href="/hesabi-sil">Hesabın silinməsi</Link>
         <span className="footer-quote">{copy.quote}</span>
       </div>
     </footer>

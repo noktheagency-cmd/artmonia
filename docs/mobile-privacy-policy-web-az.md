@@ -1,11 +1,12 @@
 # Artmonia Mobile — Məxfilik siyasəti
 
-Artmonia Mobile tələbələrə təhsil məlumatlarını görmək, dərs davamiyyətini qeyd etmək, tapşırıqları göndərmək və tələbə icmasında iştirak etmək imkanı verir. Məlumatlarla bağlı müraciətlər üçün **artmoniaacademy@gmail.com** ünvanına yaza bilərsiniz.
+Artmonia Mobile (Google Play paket adı `com.nokthe.artmonia`) Artmonia Akademiyasının tələbələrinə təhsil məlumatlarını görmək, dərs davamiyyətini qeyd etmək, tapşırıqları göndərmək və icmada iştirak etmək imkanı verir. Tələbə olmayan qeydiyyatlı istifadəçilər akademiya xəbərlərindən və icmadan istifadə edə bilər. Tətbiqdən istifadə [İstifadə şərtləri](/istifade-sertleri) ilə tənzimlənir. Məlumatlarla bağlı müraciətlər üçün **artmoniaacademy@gmail.com** ünvanına yaza bilərsiniz.
 
 ## Hansı məlumatları işləyirik?
 
 | Məlumat | İstifadə məqsədi |
 | --- | --- |
+| Qeydiyyatda daxil edilən ad, soyad, e-poçt, telefon nömrəsi və şifrə | Hesab yaratmaq, e-poçtu təsdiqləmək və hesabın ERP-dəki tələbə qeydi ilə uyğunluğunu yoxlamaq. Şifrə yalnız Supabase Auth tərəfindən şifrələnmiş şəkildə saxlanılır, ERP-yə ötürülmür. |
 | E-poçt, hesab və sessiya identifikatorları | Hesaba giriş və təhlükəsizlik. Giriş Supabase Auth vasitəsilə aparılır. |
 | Ad, daxil edilmiş telefon, profil şəkli, proqram və müəllim məlumatları | Tələbə profilini göstərmək və tədrisi təşkil etmək. |
 | Dərs cədvəli, mövzular, davamiyyət, müəllim qeydləri, paket qalığı, tapşırıqlar və göndərilmiş fayllar | Dərsləri və tapşırıqları idarə etmək. Akademik məlumatların mənbəyi Artmonia ERP-dir. |
@@ -29,9 +30,22 @@ Artmonia saytında Google Analytics istifadə olunur. Sayta baxış və səhifə
 
 ## Saxlanma və silinmə
 
-Məlumatlar hesabın və tədris xidmətinin işləməsi, təhlükəsizlik və müraciətlərin araşdırılması üçün lazım olduğu müddətdə saxlanılır. Fərqli məlumat növləri və ehtiyat nüsxələri üçün müddətlər fərqlənə bilər. Hesab və ya məlumatların silinməsini, məlumatlara çıxışı və düzəlişi **artmoniaacademy@gmail.com** ünvanından tələb edə bilərsiniz. Müraciətdə hansı məlumatların silinə biləcəyini və saxlanması tələb olunan qeydlərin olub olmadığını sizə bildirəcəyik.
+Məlumatlar hesabın və tədris xidmətinin işləməsi, təhlükəsizlik və müraciətlərin araşdırılması üçün lazım olduğu müddətdə saxlanılır. Fərqli məlumat növləri və ehtiyat nüsxələri üçün müddətlər fərqlənə bilər.
 
-İcma postunun və ya şərhinin tətbiqdən silinməsi həmin məzmunun bütün texniki nüsxələrdən dərhal silinməsi demək olmaya bilər. Müraciət zamanı əlaqəli faylların və ehtiyat nüsxələrinin vəziyyəti ayrıca yoxlanılır.
+## Hesabın silinməsi
+
+Hesabınızı istənilən vaxt özünüz silə bilərsiniz: [artmoniya.com/hesabi-sil](/hesabi-sil) səhifəsində tətbiqdəki e-poçt və şifrənizlə daxil olub silməni təsdiqləyin. Silmə dərhal həyata keçirilir və geri qaytarılmır.
+
+Hesab silindikdə bunlar silinir:
+
+- Giriş hesabınız (e-poçt, şifrə, sessiyalar) və mobil profiliniz;
+- İcma profiliniz, postlarınız, şəkilləriniz, şərhləriniz, bəyənmələriniz, bloklamalarınız və şikayətləriniz;
+- Push tokenləriniz və bildiriş seçimləriniz;
+- QR davamiyyət yoxlamasının tətbiq tərəfindəki texniki qeydləri.
+
+Akademiyada təhsil almısınızsa, dərs, davamiyyət, ödəniş və müəllim qeydləri kimi akademik qeydlər Artmonia ERP-də akademiyanın uçot və qanuni öhdəlikləri üçün saxlanıla bilər; onlar mobil hesabınızla əlaqələndirilməkdən çıxır. Bu qeydlərin də silinməsini, məlumatlara çıxışı və ya düzəlişi **artmoniaacademy@gmail.com** ünvanından tələb edə bilərsiniz. Ehtiyat nüsxələrindəki qalıqlar həmin nüsxələrin saxlanma müddəti bitdikdə avtomatik silinir.
+
+Daxil ola bilmirsinizsə, qeydiyyatda istifadə etdiyiniz e-poçtdan **artmoniaacademy@gmail.com** ünvanına "Hesabın silinməsi" mövzusu ilə yazın.
 
 ## İcma təhlükəsizliyi
 

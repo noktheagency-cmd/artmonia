@@ -1,0 +1,54 @@
+.page {
+  min-height: 100svh;
+  padding: clamp(36px, 7vw, 88px) 20px;
+  color: #211840;
+  background: #faf8ff;
+}
+.card {
+  max-width: 640px;
+  margin: 0 auto;
+  font: 400 clamp(16px, 2vw, 17px)/1.65 Arial, sans-serif;
+}
+.card h1 { font-size: clamp(32px, 6vw, 46px); line-height: 1.15; letter-spacing: -0.025em; margin: 4px 0 20px; }
+.card h2 { font-size: 22px; line-height: 1.25; margin: 36px 0 12px; }
+.card ul { padding-left: 20px; margin: 0 0 16px; }
+.card a { color: #5d2eb4; text-underline-offset: 3px; }
+.eyebrow { margin: 0; color: #5d2eb4; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; }
+.panel {
+  display: grid;
+  gap: 10px;
+  margin: 28px 0 8px;
+  padding: 24px;
+  border: 1px solid #dcd5ec;
+  border-radius: 18px;
+  background: #fff;
+}
+.panel h2 { margin: 0 0 4px; }
+.panel p { margin: 0; }
+.panel label { font-weight: 700; font-size: 15px; margin-top: 6px; }
+.panel input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid #c9bfe0;
+  border-radius: 12px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+}
+.panel input:focus-visible { outline: 2px solid #5d2eb4; outline-offset: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.actions button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 999px;
+  font: 700 15px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+.actions button:disabled { opacity: 0.5; cursor: not-allowed; }
+.primary { color: #fff; background: #4a2677; }
+.danger { color: #fff; background: #b42318; }
+.secondary { color: #4a2677; background: #eee8f8; }
+.warning { padding: 12px 14px; border-radius: 12px; color: #7a271a; background: #fef3f2; }
+.error { color: #b42318; font-weight: 700; }
+.links { margin-top: 32px; font-size: 15px; }
