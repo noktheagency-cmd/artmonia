@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const content = await getPublishedContent();
-  const paths = ["/", "/akademiya", "/neticeler", "/telebe-isleri", "/mukafatlar", "/yenilikler", "/blog", "/muraciet", "/istifade-sertleri", "/hesabi-sil"];
+  const paths = ["/", "/akademiya", "/neticeler", "/telebe-isleri", "/mukafatlar", "/yenilikler", "/blog", "/muraciet", "/terms", "/delete-account"];
   const news = Array.isArray(content.news_items) ? content.news_items.filter(isNewsItem) : [];
   paths.push(...news.map((item) => `/yenilikler/${encodeURIComponent(item.id)}`));
   for (let page = 2; page <= Math.ceil(news.length / 6); page++) paths.push(`/yenilikler?page=${page}`);

@@ -4,7 +4,7 @@ import DeleteAccountForm from "./DeleteAccountForm";
 import styles from "./delete.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return managedMetadata("Artmonia Mobile | Hesabın silinməsi", "Artmonia Mobile hesabınızı və əlaqəli məlumatlarınızı silin.", "/hesabi-sil");
+  return managedMetadata("Artmonia Mobile | Hesabın silinməsi", "Artmonia Mobile hesabınızı və əlaqəli məlumatlarınızı silin.", "/delete-account");
 }
 
 export default function DeleteAccountPage() {
@@ -25,7 +25,7 @@ export default function DeleteAccountPage() {
         <h2>Nə saxlanıla bilər?</h2>
         <p>Akademiyada təhsil almısınızsa, dərs, davamiyyət, ödəniş və müəllim qeydləri kimi akademik qeydlər Artmonia ERP-də akademiyanın uçot və qanuni öhdəlikləri üçün saxlanıla bilər. Onların da silinməsini <a href="mailto:artmoniaacademy@gmail.com">artmoniaacademy@gmail.com</a> ünvanından tələb edə bilərsiniz.</p>
         <p>Daxil ola bilmirsinizsə, qeydiyyatda istifadə etdiyiniz e-poçtdan <a href="mailto:artmoniaacademy@gmail.com?subject=Hesab%C4%B1n%20silinm%C9%99si">artmoniaacademy@gmail.com</a> ünvanına “Hesabın silinməsi” mövzusu ilə yazın.</p>
-        <p className={styles.links}><a href="/mexfilik-siyaseti">Məxfilik siyasəti</a> · <a href="/istifade-sertleri">İstifadə şərtləri</a></p>
+        <p className={styles.links}><a href="/privacy-policy">Məxfilik siyasəti</a> · <a href="/terms">İstifadə şərtləri</a></p>
       </article>
     </main>
   );

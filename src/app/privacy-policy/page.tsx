@@ -8,7 +8,7 @@ import styles from "./policy.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const published = Boolean(await getApprovedMobilePrivacyPolicy());
-  const metadata = await managedMetadata("Artmonia Mobile | Məxfilik siyasəti", "Artmonia Mobile tətbiqinin məxfilik siyasəti.", "/mexfilik-siyaseti");
+  const metadata = await managedMetadata("Artmonia Mobile | Məxfilik siyasəti", "Artmonia Mobile tətbiqinin məxfilik siyasəti.", "/privacy-policy");
   return published ? metadata : { ...metadata, robots: { index: false, follow: false }, alternates: undefined };
 }
 

@@ -2,7 +2,7 @@
 
 Son yenilənmə: 18 dekabr 2026
 
-Bu şərtlər Artmonia Akademiyasının Artmonia Mobile tətbiqindən (Google Play paket adı `com.nokthe.artmonia`) istifadəni tənzimləyir. Tətbiqdə hesab yaratmaqla və ya ondan istifadə etməklə bu şərtləri qəbul etmiş olursunuz. Şəxsi məlumatların necə işləndiyi [Məxfilik siyasəti](/mexfilik-siyaseti) səhifəsində izah olunur.
+Bu şərtlər Artmonia Akademiyasının Artmonia Mobile tətbiqindən (Google Play paket adı `com.nokthe.artmonia`) istifadəni tənzimləyir. Tətbiqdə hesab yaratmaqla və ya ondan istifadə etməklə bu şərtləri qəbul etmiş olursunuz. Şəxsi məlumatların necə işləndiyi [Məxfilik siyasəti](/privacy-policy) səhifəsində izah olunur.
 
 ## Hesab
 
@@ -40,7 +40,7 @@ Tətbiq pulsuzdur, reklam və tətbiqdaxili alış yoxdur. Kurs ödənişləri t
 
 ## Hesabın dayandırılması və silinməsi
 
-Hesabınızı istənilən vaxt [artmoniya.com/hesabi-sil](/hesabi-sil) səhifəsindən silə bilərsiniz. Bu şərtləri pozduqda akademiya hesaba girişi dayandıra bilər.
+Hesabınızı istənilən vaxt [artmoniya.com/delete-account](/delete-account) səhifəsindən silə bilərsiniz. Bu şərtləri pozduqda akademiya hesaba girişi dayandıra bilər.
 
 ## Məsuliyyətin məhdudlaşdırılması
 

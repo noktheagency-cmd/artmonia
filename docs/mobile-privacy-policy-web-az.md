@@ -1,6 +1,6 @@
 # Artmonia Mobile — Məxfilik siyasəti
 
-Artmonia Mobile (Google Play paket adı `com.nokthe.artmonia`) Artmonia Akademiyasının tələbələrinə təhsil məlumatlarını görmək, dərs davamiyyətini qeyd etmək, tapşırıqları göndərmək və icmada iştirak etmək imkanı verir. Tələbə olmayan qeydiyyatlı istifadəçilər akademiya xəbərlərindən və icmadan istifadə edə bilər. Tətbiqdən istifadə [İstifadə şərtləri](/istifade-sertleri) ilə tənzimlənir. Məlumatlarla bağlı müraciətlər üçün **artmoniaacademy@gmail.com** ünvanına yaza bilərsiniz.
+Artmonia Mobile (Google Play paket adı `com.nokthe.artmonia`) Artmonia Akademiyasının tələbələrinə təhsil məlumatlarını görmək, dərs davamiyyətini qeyd etmək, tapşırıqları göndərmək və icmada iştirak etmək imkanı verir. Tələbə olmayan qeydiyyatlı istifadəçilər akademiya xəbərlərindən və icmadan istifadə edə bilər. Tətbiqdən istifadə [İstifadə şərtləri](/terms) ilə tənzimlənir. Məlumatlarla bağlı müraciətlər üçün **artmoniaacademy@gmail.com** ünvanına yaza bilərsiniz.
 
 ## Hansı məlumatları işləyirik?
 
@@ -34,7 +34,7 @@ Məlumatlar hesabın və tədris xidmətinin işləməsi, təhlükəsizlik və m
 
 ## Hesabın silinməsi
 
-Hesabınızı istənilən vaxt özünüz silə bilərsiniz: [artmoniya.com/hesabi-sil](/hesabi-sil) səhifəsində tətbiqdəki e-poçt və şifrənizlə daxil olub silməni təsdiqləyin. Silmə dərhal həyata keçirilir və geri qaytarılmır.
+Hesabınızı istənilən vaxt özünüz silə bilərsiniz: [artmoniya.com/delete-account](/delete-account) səhifəsində tətbiqdəki e-poçt və şifrənizlə daxil olub silməni təsdiqləyin. Silmə dərhal həyata keçirilir və geri qaytarılmır.
 
 Hesab silindikdə bunlar silinir:
 

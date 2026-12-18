@@ -4,11 +4,11 @@ import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getApprovedMobileTerms } from "@/lib/mobile-privacy-policy";
 import { managedMetadata } from "@/lib/managed-metadata";
-import styles from "../mexfilik-siyaseti/policy.module.css";
+import styles from "../privacy-policy/policy.module.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const published = Boolean(await getApprovedMobileTerms());
-  const metadata = await managedMetadata("Artmonia Mobile | İstifadə şərtləri", "Artmonia Mobile tətbiqinin istifadə şərtləri və icma qaydaları.", "/istifade-sertleri");
+  const metadata = await managedMetadata("Artmonia Mobile | İstifadə şərtləri", "Artmonia Mobile tətbiqinin istifadə şərtləri və icma qaydaları.", "/terms");
   return published ? metadata : { ...metadata, robots: { index: false, follow: false }, alternates: undefined };
 }
 
